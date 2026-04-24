@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio | Profil</title>
+
+<style>
+
+body { margin: 0; 
+      font-family: Sans-serif; 
+      background-color: #e8dcb8; 
+     }
+    
+header { background: linear-gradient(135deg, #4a0e0e, #4a0e0e); 
+        color: white; 
+        text-align: center; 
+        padding: 35px 15px; 
+       }
+    
+header h1 { margin: 0; 
+          }
+    
+nav { background: #541814; 
+     display: flex; 
+     justify-content: center; 
+     gap: 30px; 
+     padding: 12px; 
+    }
+    
+nav a { color: #fdf5e6; 
+       text-decoration: none; 
+       font-weight: bold; 
+      }
+
+nav a {
+    color: #fdf5e6;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block; /* Penting agar transformasi posisi bekerja */
+    transition: all 0.3s ease; /* Membuat gerakan halus selama 0.3 detik */
+}
+
+/* Tambahkan efek ini di bawah nav a */
+nav a:hover {
+    color: #ffffff; 
+    transform: translateY(-5px); /* Membuat tulisan naik 5 pixel ke atas */
+    text-shadow: 0 6px 4px rgba(255, 255, 255, 0.5);
+}
+    
+.container { max-width: 1100px; 
+            margin: 30px auto; 
+            background: #5e1914; 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5); 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 40px; 
+            justify-content: center; 
+            text-align: justify;
+           }
+    
+.photo { flex: 1 1 200px; 
+        text-align: center; 
+       }
+.photo img { width: 100px; 
+            height: 100px; 
+            border-radius: 50%; 
+            border: 6px solid #C5A059; 
+            object-fit: cover; 
+            transition: all 0.3s ease-in-out; 
+            filter: brightness(0.9); 
+           }
+    
+.photo img:hover { transform: scale(1.05); 
+                  border-color: #fdf5e6; 
+                  filter: brightness(1.1); 
+                  box-shadow: 0 0 20px rgba(197, 160, 89, 0.5); 
+                  cursor: pointer; 
+                 }
+    
+.section { flex: 1 1 300px; 
+         }
+    
+.section h2 { color: #FDF5E6; 
+             margin-bottom: 12px; 
+             border-bottom: 2px solid #C5A059; 
+             display: inline-block; 
+            }
+    
+.section p { color: #E8DCB8; 
+            line-height: 1.7; 
+            text-align: justify; 
+           }
+    
+.note { font-style: italic; 
+       color: #fdf5e6; 
+       font-size: 14px; 
+      }
+
+footer {
+    background: #4a0e0e; color: white; text-align: center;
+    padding: 15px; margin-top: 30px; font-size: 14px;
+}
+
+/* --- PERBAIKAN CSS MODAL DENGAN ANIMASI FADE --- */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 9999; 
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    overflow-y: auto; 
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 85vh; 
+    width: auto;
+    height: auto;
+    margin-top: 5vh;
+    border: 5px solid #bd9f66;
+    border-radius: 10px;
+    object-fit: contain;
+}
+
+/* KELAS ANIMASI BARU */
+.fade-anim {
+    animation: fadeEffect 0.5s;
+}
+
+@keyframes fadeEffect {
+    from { opacity: 0.4; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.close { position: absolute; top: 15px; right: 35px; color: #f1f1f1; font-size: 40px; font-weight: bold; cursor: pointer; z-index: 10000; }
+.prev, .next { cursor: pointer; position: fixed; top: 50%; width: auto; padding: 20px; margin-top: -30px; color: white; font-weight: bold; font-size: 40px; transition: 0.3s; user-select: none; text-decoration: none; }
+.next { right: 20px; }
+.prev { left: 20px; }
+.prev:hover, .next:hover { color: #C5A059; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>PORTOFOLIO CAHAYA MUTIARA</h1>
+<p>Fragmen Perjalanan di Kelas IX</p>
+</header>
+
+<nav>
+<a href="index.html">Beranda</a>
+<a href="profil.html">Profil</a>
+<a href="video.html">Video</a>
+<a href="project.html">My Project</a>
+</nav>
+
+<div class="container">
+<div class="photo-container" style="text-align: center; display: flex; flex-direction: column; align-items: center;">
+    <div class="photo">
+        <img id="myImg" src="mi foto.jpg" alt="Foto Profil" onclick="openModal(0)" style="width: 440px; height: 440px; border-radius: 50%; border: 5px solid #C5A059; object-fit: cover;">
+    </div>
+    <div class="profile-info" style="margin-top: 2px; color: #f0e0c2; line-height: 1.6;">
+        <p><b>Cahaya Mutiara Cinta Ahmad</b><br><b>9 Al Fath | SMPIT Al Haraki</b></p>
+    </div>
+</div>
+
+<div class="section">
+<h2>Tentang Saya</h2>
+<p class="note"><p>Perkenalkan, nama saya <b>Cahaya Mutiara Cinta Ahmad</b> kelas 9 Al Fath SMPIT Al Haraki. Saya lahir di Jakarta pada 17 Januari 2011. Saya memiliki beberapa hobi, antara lain: <b>crochet</b> dan <b>mendesain</b> karena melalui kedua hobi ini, saya dapat mengekspresikan emosi, kretivitas, juga melepas stres. Selain itu saya juga suka belajar hal baru seperti memasak, memanggang, <b>belajar bahasa asing</b>, melakukan research, dan lain semacamnya. Dalam hal estetika, saya sangat menyukai warna burgundy yang memberi kesan klasik dan hangat, <i>gold</i>/emas, juga putih untuk memberi sentuhan keseimbangan. Saya juga sangat menyukai mata pelajaran fisika dan matematika karena mengasah kemampuan berpikir kritis, juga olahraga karena saya suka aktivitas fisik. Saya bercita-cita untuk menjadi <b>Ahli Patologi Forensik</b> karena bagi saya ini adalah jembatan antara kedokteran/ilmu kemanusiaan dengan keadilan. Selain aktif di bidang bidang akademik maupun non-akademik di sekolah dan hobi santai, saya juga sering menyempatkan waktu untuk berolahraga seperti lari pagi di hari libur, bermain voli, billiard, dan badminton, atau <i>brain game</i> seperti sudoku, catur, remi, dan solitaire.</p>
+</div>
+
+<div class="section">
+<h2>Minat dan Bakat</h2>
+<p class="note"><p>Saya merupakan individu yang memiliki landasan berpikir analitis yang kuat melalui minat mendalam pada matematika dan fisika, yang saya implementasikan secara kreatif ke dalam desain seni tekstil dan <i>crochet</i>. Kemampuan saya dalam merancang pola-pola geometris yang presisi merupakan hasil perpaduan antara perhitungan logika dan estetika visual. Selain fokus pada pengembangan intelektual dan kreativitas, saya juga menjaga keseimbangan hidup dengan aktif berolahraga, khususnya dalam cabang <b>voli, bulu tangkis, handball, renang, dan kalistenik</b>.</p><p>Saya percaya bahwa <b>kecerdasan logika dan kebebasan berekspresi bisa berjalan beriringan</b> tanpa harus mengorbankan salah satunya. Singkatnya, saya menikmati proses menyatukan logika matematika dengan kebebasan seni dalam balutan gaya hidup aktif. Saya ingin terus mengembangkan sisi logis dan kreatif secara seimbang, agar saya bisa menjadi pribadi yang tidak hanya berpikir sistematis, tetapi juga tetap bisa mengekspresikan diri melalui karya.</p>
+</div>
+
+<div class="section">
+<h2>Cita-cita dan Harapan</h2> 
+<p>Cita-cita saya adalah menjadi seorang <b>Ahli Patologi Forensik</b>. Saya ingin mendedikasikan diri dalam dunia medis untuk mengungkap kebenaran di balik fakta ilmiah dan membantu menegakkan keadilan. Karena bagi saya, profesi ini adalah bukan hanya <b>cara untuk memberikan 'suara' kepada mereka yang sudah tidak bisa berbicara</b>, tetapi juga untuk memastikan keadilan ditegakkan dengan transparansi dan amanah dari setiap individu yang bersangkutan.</p><p>Harapan saya, setiap langkah yang saya ambil saat ini—termasuk dalam mengembangkan kreativitas dan kemampuan analitis—dapat menjadi bekal berharga untuk memberikan <b>kontribusi nyata bagi kemanusiaan</b> di masa depan.</p>
+</div>
+
+<div class="section">
+<h2>Kesan dan Pesan selama di kelas IX</h2>
+<p class="note"><p>Tahun terakhir di bangku SMP ini merupakan perjalanan yang sangat panjang. Di kelas IX, saya tidak hanya berlomba untuk menjadi <i>lebih</i> dari murid murid yang lain secara akademik, tapi juga belajar untuk <b>memahami diri sendiri</b>—bagaimana mengelola ambisi, menikmati waktu waktu terakhir di masa SMP, dan menghargai setiap proses yang saya lalui. Senang, lelah, dari sibuk membuat tugas video kelompok sampai ke <b>titik penghabisan di TKA</b>, semuanya membuat saya belajar tentang arti disiplin dan kerja keras. Setiap momen di SMPIT Al Haraki akan menjadi memori yang selalu saya ingat.</p><p>Pesan dari saya, nikmati setiap proses, baik itu sulit atau senang. Jangan pernah takut untuk menjadi versi terbaik dari diri kita sendiri, teruslah berjuang untuk setiap mimpi yang kalian yakini. Dan ingatlah bahwa sukses tidak selamanya tentang hasil, tapi bagaimana <b>setiap proses membuat kita menjadi lebih rendah hati dan bahagia</b> sepanjang perjalanan tersebut.</p>
+</div>
+</div>
+
+<div id="myModal" class="modal">
+  <span class="close" onclick="closeModal()">&times;</span>
+  <img class="modal-content" id="img01">
+  <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+  <a class="next" onclick="plusSlides(1)">&#10095;</a>
+</div>
+
+<footer>
+    Ujian Praktik Terintegrasi | SMPIT Al Haraki | Cahaya Mutiara @2026
+</footer>
+    
+<script>
+var images = ["mi foto.jpg", "Ma photo.jpg", "Mi foto.jpeg", "Mi madre.jpeg", "My photo.jpg"]; 
+var slideIndex = 0;
+var modal = document.getElementById("myModal");
+var modalImg = document.getElementById("img01");
+
+function openModal(index) {
+  modal.style.display = "block";
+  document.body.style.overflow = "hidden"; 
+  slideIndex = index;
+  modalImg.src = images[slideIndex];
+  // Tambah animasi saat buka
+  modalImg.classList.add("fade-anim");
+}
+
+function closeModal() { 
+  modal.style.display = "none";
+  document.body.style.overflow = "auto";
+  modalImg.classList.remove("fade-anim");
+}
+
+// FUNGSI NAVIGASI DENGAN ANIMASI
+function plusSlides(n) {
+  // Hapus kelas dulu supaya bisa dipicu lagi
+  modalImg.classList.remove("fade-anim");
+  
+  // Trick kecil supaya browser sadar kelasnya dihapus dulu sebelum ditambah lagi
+  void modalImg.offsetWidth; 
+  
+  slideIndex += n;
+  if (slideIndex >= images.length) {slideIndex = 0}
+  if (slideIndex < 0) {slideIndex = images.length - 1}
+  
+  modalImg.src = images[slideIndex];
+  
+  // Tambahkan kelas animasi kembali
+  modalImg.classList.add("fade-anim");
+}
+
+window.onclick = function(event) {
+  if (event.target == modal) { closeModal(); }
+}
+</script>
+
+</body>
+</html>
