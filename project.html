@@ -97,12 +97,11 @@
             padding: 40px 20px;
         }
 
-        /* Video Modal Specific */
         .video-modal-content {
             position: relative;
             max-width: 800px;
             margin: 50px auto;
-            padding-bottom: 45%; /* Ratio 16:9 */
+            padding-bottom: 45%; 
             height: 0;
         }
         .video-modal-content iframe {
@@ -112,7 +111,6 @@
             border: 2px solid #C5A059;
         }
 
-        /* Grid Folder */
         .folder-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -185,7 +183,7 @@
             </div>
         </div>
 
-        <div class="project-card">
+        <div class="project-card" onclick="openWebProject()">
             <img src="thumb-web.jpg" alt="Project 2" class="project-image">
             <div class="project-info">
                 <p style="font-size: 12px; margin-bottom: 5px;">Project 2</p>
@@ -250,12 +248,17 @@
         "Tapestry.jpeg"
     ];
 
-    // Fungsi Video Modal (Project 1)
+    // Fungsi Project 1
     function openVideoModal() {
         document.getElementById('videoModal').style.display = 'block';
     }
 
-    // Fungsi Folder (Project 4)
+    // FUNGSI PROJECT 2 (Self-Referential)
+    function openWebProject() {
+        alert("Kamu sedang berada di dalam Website Portofolio ini! Website ini dibangun menggunakan HTML5 dan CSS3 sebagai bagian dari Ujian Praktik Terintegrasi Kelas IX untuk memamerkan seluruh karya saya selama setahun terakhir.");
+    }
+
+    // Fungsi Project 4
     function openFolder() {
         const grid = document.getElementById('folderGrid');
         grid.innerHTML = ''; 
@@ -277,7 +280,6 @@
 
     function closeModal(id) {
         document.getElementById(id).style.display = 'none';
-        // Stop video saat modal ditutup agar suara tidak terus berputar
         if(id === 'videoModal') {
             const video = document.getElementById('ytVideo');
             const videoSrc = video.src;
